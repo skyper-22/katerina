@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гурина Екатерина — репетитор по обществознанию и истории</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf7f2;
+    --ink:#1f1c18;
+    --muted:#6b645c;
+    --accent:#c96442;
+    --accent-soft:#e8a87c;
+    --card:#ffffffcc;
+    --line:#e7e0d6;
+    --green:#5a7d5a;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  /* ---------- Фоновые пятна ---------- */
+  .blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:-1;pointer-events:none;animation:float 18s ease-in-out infinite}
+  .blob.b1{width:520px;height:520px;background:#f3c6a5;top:-160px;right:-120px}
+  .blob.b2{width:460px;height:460px;background:#c9d8c5;bottom:-180px;left:-140px;animation-delay:-6s}
+  .blob.b3{width:380px;height:380px;background:#e9c6c6;top:45%;left:55%;animation-delay:-11s;opacity:.3}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.08)}}
+
+  /* ---------- Навигация ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:#faf7f2cc;
+    border-bottom:1px solid var(--line);
+  }
+  nav{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;letter-spacing:.2px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+  .logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.6}}
+  .nav-links{display:flex;gap:26px;list-style:none}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:500;transition:color .2s;position:relative}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--accent);transition:width .25s}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{background:var(--ink);color:#fff;padding:10px 20px;border-radius:100px;text-decoration:none;font-size:.9rem;font-weight:600;transition:transform .2s,background .2s}
+  .nav-cta:hover{background:var(--accent);transform:translateY(-2px)}
+  .burger{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--ink)}
+
+  /* ---------- Общие секции ---------- */
+  section{max-width:1120px;margin:0 auto;padding:90px 24px}
+  .eyebrow{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);background:#c9644214;padding:6px 14px;border-radius:100px;margin-bottom:18px}
+  h2{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15;margin-bottom:16px;font-weight:700}
+  .lead{color:var(--muted);font-size:1.05rem;max-width:620px}
+
+  /* ---------- Hero ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;padding-top:70px;padding-bottom:70px;min-height:calc(100vh - 70px)}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5.5vw,4rem);line-height:1.05;font-weight:700;margin-bottom:22px}
+  .hero h1 em{font-style:italic;color:var(--accent);position:relative}
+  .hero h1 em::after{content:"";position:absolute;left:0;bottom:2px;width:100%;height:8px;background:#e8a87c55;border-radius:4px;z-index:-1}
+  .hero p{color:var(--muted);font-size:1.1rem;max-width:500px;margin-bottom:32px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:100px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .2s,box-shadow .2s;cursor:pointer;border:none}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px -6px #c9644280}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 30px -8px #c9644299}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+  .btn svg{width:18px;height:18px}
+
+  .hero-stats{display:flex;gap:34px;flex-wrap:wrap}
+  .stat .num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--ink);line-height:1}
+  .stat .num span{color:var(--accent)}
+  .stat .lbl{font-size:.82rem;color:var(--muted);margin-top:4px}
+
+  /* Карточка-портрет */
+  .portrait-wrap{position:relative}
+  .portrait{
+    position:relative;border-radius:32px;padding:34px 30px;
+    background:linear-gradient(145deg,#ffffff,#f6efe6);
+    box-shadow:0 30px 60px -25px #6b645c55, inset 0 1px 0 #fff;
+    border:1px solid #ffffff;
+    transform:rotate(1.5deg);
+    transition:transform .4s ease;
+  }
+  .portrait:hover{transform:rotate(0deg) translateY(-6px)}
+  .avatar{
+    width:96px;height:96px;border-radius:50%;
+    background:linear-gradient(135deg,#c96442,#e8a87c);
+    display:grid;place-items:center;color:#fff;
+    font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;
+    margin-bottom:18px;box-shadow:0 10px 24px -6px #c9644270;
+  }
+  .portrait h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:4px}
+  .portrait .role{color:var(--accent);font-size:.88rem;font-weight:600;margin-bottom:18px}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{background:#c9644212;color:var(--accent);font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:100px}
+  .floating-badge{
+    position:absolute;bottom:-18px;left:-18px;
+    background:var(--ink);color:#fff;border-radius:18px;padding:14px 20px;
+    box-shadow:0 16px 30px -10px #1f1c1870;display:flex;align-items:center;gap:10px;
+    animation:bob 4s ease-in-out infinite;
+  }
+  .floating-badge .big{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--accent-soft)}
+  .floating-badge small{font-size:.72rem;opacity:.75;display:block;line-height:1.2}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+  /* ---------- Reveal при скролле ---------- */
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.visible{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+  /* ---------- Обо мне ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+  .about-text p{color:var(--muted);margin-bottom:16px}
+  .about-text strong{color:var(--ink)}
+  .mini-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .mini-card{background:var(--card);backdrop-filter:blur(8px);border:1px solid #fff;border-radius:var(--radius);padding:22px;box-shadow:0 12px 30px -18px #6b645c66;transition:transform .25s,box-shadow .25s}
+  .mini-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px -18px #6b645c88}
+  .mini-card .ico{font-size:1.6rem;margin-bottom:10px}
+  .mini-card h4{font-size:1rem;margin-bottom:4px}
+  .mini-card p{font-size:.85rem;color:var(--muted);line-height:1.45}
+
+  /* ---------- Направления ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+  .card{
+    background:var(--card);backdrop-filter:blur(8px);border:1px solid #fff;
+    border-radius:var(--radius);padding:30px 26px;position:relative;overflow:hidden;
+    box-shadow:0 14px 34px -20px #6b645c66;transition:transform .3s,box-shadow .3s;
+  }
+  .card::before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-soft));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+  .card:hover::before{transform:scaleX(1)}
+  .card:hover{transform:translateY(-8px);box-shadow:0 26px 50px -22px #6b645c88}
+  .card .ico{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#c9644220,#e8a87c35);display:grid;place-items:center;font-size:1.5rem;margin-bottom:18px}
+  .card h3{font-family:'Playfair Display',serif;font-size:1.25rem;margin-bottom:8px}
+  .card p{font-size:.9rem;color:var(--muted);margin-bottom:16px}
+  .card ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .card li{font-size:.85rem;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+  .card li::before{content:"✓";color:var(--green);font-weight:700;flex-shrink:0}
+
+  /* ---------- Отзывы ---------- */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+  .review{background:var(--card);backdrop-filter:blur(8px);border:1px solid #fff;border-radius:var(--radius);padding:26px;box-shadow:0 14px 34px -20px #6b645c55;transition:transform .3s}
+  .review:hover{transform:translateY(-6px) rotate(-.5deg)}
+  .stars{color:#e0a43a;margin-bottom:12px;letter-spacing:2px}
+  .review p{font-size:.92rem;color:var(--muted);margin-bottom:16px;font-style:italic}
+  .reviewer{display:flex;align-items:center;gap:12px}
+  .reviewer .ava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#c9d8c5,#a8bfa4);display:grid;place-items:center;font-weight:700;color:#3f5a3f;font-size:.9rem}
+  .reviewer b{display:block;font-size:.88rem}
+  .reviewer small{color:var(--muted);font-size:.75rem}
+
+  /* ---------- FAQ ---------- */
+  .faq{margin-top:48px;display:flex;flex-direction:column;gap:12px;max-width:800px}
+  .faq-item{background:var(--card);backdrop-filter:blur(8px);border:1px solid #fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px -20px #6b645c55}
+  .faq-q{width:100%;background:none;border:none;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;font-size:.98rem;font-weight:600;color:var(--ink);text-align:left;font-family:inherit}
+  .faq-q .plus{font-size:1.4rem;color:var(--accent);transition:transform .3s;flex-shrink:0;line-height:1}
+  .faq-item.open .plus{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--muted);font-size:.9rem}
+  .faq-a div{padding:0 24px 22px}
+
+  /* ---------- Контакты / CTA ---------- */
+  .cta-box{
+    background:linear-gradient(145deg,#1f1c18,#2e2924);
+    border-radius:36px;padding:60px 50px;color:#f5efe6;position:relative;overflow:hidden;
+  }
+  .cta-box::before{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,#c9644266,transparent 70%);top:-150px;right:-100px}
+  .cta-box::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#e8a87c44,transparent 70%);bottom:-130px;left:-60px}
+  .cta-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+  .cta-box h2{color:#fff;margin-bottom:14px}
+  .cta-box p{color:#c8bfb3;margin-bottom:28px;max-width:440px}
+  .contact-links{display:flex;flex-direction:column;gap:12px}
+  .contact-link{display:flex;align-items:center;gap:14px;text-decoration:none;color:#f5efe6;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:16px;padding:14px 18px;transition:background .2s,transform .2s}
+  .contact-link:hover{background:#ffffff1a;transform:translateX(6px)}
+  .contact-link .ci{width:40px;height:40px;border-radius:12px;background:#c96442;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
+  .contact-link b{display:block;font-size:.92rem}
+  .contact-link small{color:#c8bfb3;font-size:.78rem}
+  .form-note{font-size:.78rem;color:#c8bfb3;margin-top:16px}
+
+  footer{max-width:1120px;margin:0 auto;padding:40px 24px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
+  footer a{color:var(--accent);text-decoration:none}
+
+  /* ---------- Адаптив ---------- */
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;gap:50px;min-height:auto;padding-top:50px}
+    .portrait-wrap{max-width:400px;margin:0 auto;width:100%}
+    .about-grid{grid-template-columns:1fr;gap:34px}
+    .cards{grid-template-columns:1fr}
+    .reviews{grid-template-columns:1fr}
+    .cta-inner{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .burger{display:block}
+    .nav-links.open{display:flex;position:absolute;top:100%;left:0;right:0;background:#faf7f2f5;backdrop-filter:blur(14px);flex-direction:column;padding:20px 24px;gap:18px;border-bottom:1px solid var(--line)}
+    .cta-box{padding:40px 28px}
+  }
+  @media(max-width:520px){
+    .hero-stats{gap:24px}
+    section{padding:60px 20px}
+    .mini-cards{grid-template-columns:1fr}
+    .floating-badge{left:0;bottom:-14px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<header>
+  <nav>
+    <a href="#top" class="logo"><span class="dot"></span>Гурина Екатерина</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Обо мне</a></li>
+      <li><a href="#services">Направления</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
+      <li><a href="#faq">Вопросы</a></li>
+      <li><a href="#contact" class="nav-cta">Записаться</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div>
+    <span class="eyebrow reveal">Репетитор · 7 лет опыта</span>
+    <h1 class="reveal d1">История и общество&shy;знание — <em>без скуки</em> и зубрёжки</h1>
+    <p class="reveal d2">Готовлю к ОГЭ и ЕГЭ так, чтобы ученик понимал, а не заучивал. Разбираем сложное простыми словами, тренируем мышление и учимся любить предмет.</p>
+    <div class="hero-actions reveal d3">
+      <a href="#contact" class="btn btn-primary">
+        Записаться на занятие
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#services" class="btn btn-ghost">Узнать подробнее</a>
+    </div>
+    <div class="hero-stats reveal d4">
+      <div class="stat"><div class="num">7<span>+</span></div><div class="lbl">лет преподавания</div></div>
+      <div class="stat"><div class="num">120<span>+</span></div><div class="lbl">учеников</div></div>
+      <div class="stat"><div class="num">85<span>+</span></div><div class="lbl">средний балл ЕГЭ</div></div>
+    </div>
+  </div>
+
+  <div class="portrait-wrap reveal d2">
+    <div class="portrait">
+      <div class="avatar">ЕК</div>
+      <h3>Екатерина Гурина</h3>
+      <div class="role">Репетитор по истории и обществознанию</div>
+      <div class="tag-row">
+        <span class="tag">ОГЭ</span>
+        <span class="tag">ЕГЭ</span>
+        <span class="tag">Онлайн</span>
+        <span class="tag">Офлайн</span>
+        <span class="tag">Индивидуально</span>
+        <span class="tag">Мини-группы</span>
+      </div>
+    </div>
+    <div class="floating-badge">
+      <span class="big">7 лет</span>
+      <small>опыта работы<br>с учениками 8–11 классов</small>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <span class="eyebrow reveal">Обо мне</span>
+  <div class="about-grid">
+    <div class="about-text reveal d1">
+      <h2>Помогаю полюбить предмет и сдать экзамен спокойно</h2>
+      <p>Меня зовут <strong>Екатерина</strong>, я репетитор по обществознанию и истории с <strong>7-летним опытом</strong>. За это время я подготовила более 120 учеников — от тех, кто едва вытягивал тройку, до тех, кто сдавал ЕГЭ на 90+.</p>
+      <p>Мой подход — <strong>понять, а не вызубрить</strong>. На занятиях мы разбираем логику событий, учимся аргументировать и работать с текстом, тренируем формат экзамена на реальных заданиях. Я объясняю сложные темы простым языком и всегда на связи с учеником и родителями.</p>
+      <p>Уроки проходят онлайн и офлайн, индивидуально или в мини-группах — в комфортном темпе и с поддержкой на каждом этапе.</p>
+    </div>
+    <div class="mini-cards reveal d2">
+      <div class="mini-card"><div class="ico">🎓</div><h4>Высшее профильное</h4><p>Историческое и педагогическое образование, постоянное повышение квалификации.</p></div>
+      <div class="mini-card"><div class="ico">💡</div><h4>Авторские материалы</h4><p>Схемы, таблицы и конспекты, которые реально работают на экзамене.</p></div>
+      <div class="mini-card"><div class="ico">📈</div><h4>Понятный прогресс</h4><p>Пробные экзамены и отслеживание результата по каждой теме.</p></div>
+      <div class="mini-card"><div class="ico">🤝</div><h4>Без стресса</h4><p>Дружелюбная атмосфера, где не страшно ошибаться и задавать вопросы.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <span class="eyebrow reveal">Направления</span>
+  <h2 class="reveal d1">С чем я могу помочь</h2>
+  <p class="lead reveal d2">Выберите формат — и мы составим удобный план подготовки.</p>
+
+  <div class="cards">
+    <div class="card reveal d1">
+      <div class="ico">📚</div>
+      <h3>Подготовка к ЕГЭ</h3>
+      <p>Обществознание и история — от базы до высоких баллов.</p>
+      <ul>
+        <li>Разбор всех типов заданий</li>
+        <li>Эссе и развёрнутые ответы</li>
+        <li>Пробные экзамены с разбором</li>
+      </ul>
+    </div>
+    <div class="card reveal d2">
+      <div class="ico">📝</div>
+      <h3>Подготовка к ОГЭ</h3>
+      <p>Спокойная и структурированная подготовка к экзамену в 9 классе.</p>
+      <ul>
+        <li>Повторение курса 5–9 класса</li>
+        <li>Тренировка формата ОГЭ</li>
+        <li>Работа над ошибками</li>
+      </ul>
+    </div>
+    <div class="card reveal d3">
+      <div class="ico">✨</div>
+      <h3>Повышение успеваемости</h3>
+      <p>Помогаю догнать программу и почувствовать уверенность.</p>
+      <ul>
+        <li>Школьная программа</li>
+        <li>Домашние задания и контрольные</li>
+        <li>Индивидуальный темп</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <span class="eyebrow reveal">Отзывы</span>
+  <h2 class="reveal d1">Что говорят ученики</h2>
+  <div class="reviews">
+    <div class="review reveal d1">
+      <div class="stars">★★★★★</div>
+      <p>«Екатерина объясняет так, что наконец становится понятно. Сдала обществознание на 89 баллов, хотя начинала почти с нуля. Спасибо!»</p>
+      <div class="reviewer"><div class="ava">А</div><div><b>Анна, 11 класс</b><small>ЕГЭ · обществознание</small></div></div>
+    </div>
+    <div class="review reveal d2">
+      <div class="stars">★★★★★</div>
+      <p>«История всегда казалась мне набором дат. Теперь я вижу связи между событиями и понимаю причинно-следственные связи. Очень крутые занятия!»</p>
+      <div class="reviewer"><div class="ava">М</div><div><b>Максим, 10 класс</b><small>подготовка к ЕГЭ</small></div></div>
+    </div>
+    <div class="review reveal d3">
+      <div class="stars">★★★★★</div>
+      <p>«Дочь наконец-то перестала бояться экзамена. Екатерина всегда на связи, объясняет и ученику, и родителям. Рекомендую от всей души.»</p>
+      <div class="reviewer"><div class="ava">О</div><div><b>Ольга</b><small>мама ученицы, ОГЭ</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <span class="eyebrow reveal">Вопросы</span>
+  <h2 class="reveal d1">Частые вопросы</h2>
+  <div class="faq reveal d2">
+    <div class="faq-item">
+      <button class="faq-q">Как проходят занятия?<span class="plus">+</span></button>
+      <div class="faq-a"><div>Онлайн — в Zoom с интерактивной доской, или офлайн по договорённости. Длительность — 60 минут, формат подбираем под ваши цели.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">С какого класса можно начать?<span class="plus">+</span></button>
+      <div class="faq-a"><div>Оптимально — с 8–9 класса, чтобы спокойно подготовиться к ОГЭ и ЕГЭ. Но если нужно подтянуть текущую успеваемость, беру учеников и раньше.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Есть ли пробное занятие?<span class="plus">+</span></button>
+      <div class="faq-a"><div>Да! Первое знакомство — бесплатно: обсудим цели, определим уровень и составим план подготовки.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Сколько занятий в неделю нужно?<span class="plus">+</span></button>
+      <div class="faq-a"><div>Обычно 2 раза в неделю — это комфортный темп. Количество всегда корректируем под цель и уровень ученика.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="cta-box reveal">
+    <div class="cta-inner">
+      <div>
+        <h2>Давайте начнём подготовку</h2>
+        <p>Напишите мне — расскажу о формате, помогу определиться с планом и запишу на бесплатное знакомство.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="https://t.me/" target="_blank" rel="noopener">
+            <span class="ci">✈️</span>
+            <span><b>Telegram</b><small>@ekaterina_gurina</small></span>
+          </a>
+          <a class="contact-link" href="https://wa.me/" target="_blank" rel="noopener">
+            <span class="ci">💬</span>
+            <span><b>WhatsApp</b><small>+7 (___) ___-__-__</small></span>
+          </a>
+          <a class="contact-link" href="mailto:ekaterina@example.com">
+            <span class="ci">✉️</span>
+            <span><b>Почта</b><small>ekaterina@example.com</small></span>
+          </a>
+        </div>
+        <p class="form-note">Замените контакты на реальные — и сайт готов к работе.</p>
+      </div>
+      <div style="font-size:5rem;text-align:center;line-height:1">🎓</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Гурина Екатерина · Репетитор по истории и обществознанию</span>
+  <span>Сделано с <a href="#top">заботой об учениках</a></span>
+</footer>
+
+<script>
+  // Бургер-меню
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Reveal при скролле
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // FAQ аккордеон
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const answer = item.querySelector('.faq-a');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) { item.classList.add('open'); answer.style.maxHeight = answer.scrollHeight + 'px'; }
+    });
+  });
+</script>
+</body>
+</html>
